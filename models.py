@@ -21,9 +21,9 @@ class Owners(Base):
     
     # Relationship to pets (one-to-many)
     pets: Mapped[list["Pets"]] = relationship("Pets", back_populates="owner")
-    
-    
 
+    def __repr__(self):
+        return f'Owner name: {self.name}'
 
 class Pets(Base):
     """Pet model representing pets in the clinic"""
@@ -77,7 +77,8 @@ class Appointments(Base):
 
 
 
-Base.metadata.create_all(engine)
+# Base.metadata.create_all(engine)
+# Base.metadata.drop_all(engine)
 
 # vet1 = Vets(name="Dr. Dizzy", specialization="Anesthesiologist", email="dylank@clinic.com")
 # vet2 = Vets(name="Dr. James Brown", specialization="Surgery", email="james.brown@clinic.com")
